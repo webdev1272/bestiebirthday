@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Cake - Happy Birthday!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .cake-container {
+            position: relative;
+            margin: 2rem 0;
+            z-index: 10;
+        }
+
+        .cake {
+            width: 200px;
+            height: 150px;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .cake-bottom {
+            width: 200px;
+            height: 60px;
+            background: linear-gradient(45deg, #8d6e63, #5d4037);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cake-middle {
+            width: 160px;
+            height: 50px;
+            background: linear-gradient(45deg, #f48fb1, #f06292);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cake-top {
+            width: 120px;
+            height: 40px;
+            background: linear-gradient(45deg, #e91e63, #ad1457);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 110px;
+            left: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            position: absolute;
+            bottom: 150px;
+            left: 95px;
+            border-radius: 5px;
+            z-index: 2;
+        }
+
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            position: absolute;
+            bottom: 180px;
+            left: 92.5px;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 20px #ff9800;
+            z-index: 3;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .cut-cake-text {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            animation: blink 1s infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .cake-cut {
+            animation: cutCake 1s ease forwards;
+        }
+
+        @keyframes cutCake {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { 
+                transform: scale(0) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        .cut-piece {
+            display: none;
+            position: absolute;
+            width: 100px;
+            height: 80px;
+            background: linear-gradient(45deg, #8d6e63, #5d4037);
+            border-radius: 10px;
+            animation: flyAway 2s ease forwards;
+            z-index: 5;
+        }
+
+        @keyframes flyAway {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(200px, -200px) rotate(45deg); opacity: 0; }
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #e91e63, #ad1457);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .next-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fallHeart 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fallHeart {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .photos-shayari-container {
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 800px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-shayari-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 1s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .photo-shayari-item img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #e91e63;
+        }
+
+        .shayari-text {
+            font-size: 1rem;
+            color: #333;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-rain" id="heartRain"></div>
+
+    <h2 class="page-title">Birthday Cake Time! 🎂</h2>
+    
+    <div class="cake-container">
+        <div class="cake" id="birthdayCake">
+            <div class="cake-bottom"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+        <div class="cut-piece" id="cutPiece"></div>
+    </div>
+
+    <div class="cut-cake-text" onclick="cutCake()">✂ Cut the Cake</div>
+
+    <div class="photos-shayari-container" id="photosShayariContainer">
+        <div class="photo-shayari-item">
+            <img src="photo2.jpg" alt="Memory 1">
+            <div class="shayari-text">"तुम्हारी हर मुस्कान मेरे लिए दुनिया की सबसे खूबसूरत चीज है 💖"</div>
+        </div>
+        <div class="photo-shayari-item">
+            <img src="photo3.jpg" alt="Memory 2">
+            <div class="shayari-text">"हर पल तुम्हारे साथ बिताना चाहता हूं 🌸"</div>
+        </div>
+        <div class="photo-shayari-item">
+            <img src="photo4.jpg" alt="Memory 3">
+            <div class="shayari-text">"तुम मेरी जिंदगी की सबसे खूबसूरत हकीकत हो ✨"</div>
+        </div>
+        <div class="photo-shayari-item">
+            <img src="photo5.jpg" alt="Memory 4">
+            <div class="shayari-text">"हमेशा तुम्हारे साथ रहना चाहता हूं 💕"</div>
+        </div>
+    </div>
+ Best Regard:- Neeraj Yadav
+    <a href="page4.html" class="next-btn" id="nextBtn">Next →</a>
+
+    <audio id="cakeMusic">
+        <source src="audio3(128k).mp3" type="audio/wav">
+    </audio>
+
+    <script>
+        function createHeartRain() {
+            const container = document.getElementById('heartRain');
+            const hearts = ['💖', '💕', '💞', '💓', '💗'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function cutCake() {
+            const cake = document.getElementById('birthdayCake');
+            const cutPiece = document.getElementById('cutPiece');
+            const nextBtn = document.getElementById('nextBtn');
+            const cutText = document.querySelector('.cut-cake-text');
+            const flame = document.querySelector('.flame');
+            const photosContainer = document.getElementById('photosShayariContainer');
+            
+            cutText.style.pointerEvents = 'none';
+            cutText.textContent = "Cutting Cake...";
+            
+            if (flame) {
+                flame.style.animation = 'none';
+                flame.style.opacity = '0';
+            }
+            
+            const music = document.getElementById('cakeMusic');
+            music.volume = 0.7;
+            music.play().catch(e => console.log('Audio play failed:', e));
+            
+            cake.classList.add('cake-cut');
+            cutPiece.style.display = 'block';
+            createHeartRain();
+            
+            setTimeout(() => {
+                cutText.style.display = 'none';
+                photosContainer.style.display = 'grid';
+                nextBtn.style.opacity = '1';
+            }, 2000);
+        }
+
+        window.onload = function() {
+            createHeartRain();
+            setInterval(createHeartRain, 8000);
+        }
+    </script>
+</body>
+</html>

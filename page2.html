@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Special Gift - Happy Birthday!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .gift-container {
+            position: relative;
+            margin: 2rem 0;
+            z-index: 10;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #e91e63, #ff9800);
+            position: relative;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 200px;
+            background: linear-gradient(45deg, #c2185b, #e65100);
+            left: 80px;
+            border-radius: 5px;
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(45deg, #c2185b, #e65100);
+            top: 80px;
+            border-radius: 5px;
+        }
+
+        .tap-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gift-lid {
+            width: 220px;
+            height: 50px;
+            background: linear-gradient(45deg, #c2185b, #e65100);
+            position: absolute;
+            top: -50px;
+            left: -10px;
+            border-radius: 10px 10px 0 0;
+            transition: transform 1s ease;
+            transform-origin: bottom;
+        }
+
+        .photo-surprise {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: photoReveal 1s ease forwards;
+            z-index: 15;
+        }
+
+        @keyframes photoReveal {
+            to {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .photo-surprise img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vibration {
+            animation: vibrate 0.3s linear;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .open-gift {
+            animation: openGift 1s ease forwards;
+        }
+
+        @keyframes openGift {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { 
+                transform: scale(0); 
+                opacity: 0;
+                display: none;
+            }
+        }
+
+        .open-lid {
+            animation: openLid 1s ease forwards;
+        }
+
+        @keyframes openLid {
+            to {
+                transform: rotate(-45deg) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #e91e63, #ad1457);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .next-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: floatBalloon 15s linear infinite;
+            z-index: 1;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: #333;
+            top: 50px;
+            left: 19px;
+        }
+
+        .balloon:nth-child(2n) {
+            background: #4ecdc4;
+        }
+
+        .balloon:nth-child(3n) {
+            background: #ffd166;
+        }
+
+        .balloon:nth-child(4n) {
+            background: #06d6a0;
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="balloonsContainer"></div>
+
+    <h2 class="page-title">Your Special Gift 🎁</h2>
+    
+    <div class="gift-container">
+        <div class="gift-lid" id="giftLid"></div>
+        <div class="gift-box" id="giftBox" onclick="openGift()">
+            <div class="tap-text">Tap Here</div>
+        </div>
+        <div class="photo-surprise" id="photoSurprise">
+            <img src="photo1.jpg" alt="My Beautiful GF">
+        </div>
+    </div>
+
+    <a href="page3.html" class="next-btn" id="nextBtn">Next →</a>
+
+    <audio id="giftMusic" loop>
+        <source src="audio2(128k).mp3" type="audio/wav">
+    </audio>
+
+    <script>
+        function createBalloons() {
+            const container = document.getElementById('balloonsContainer');
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDelay = Math.random() * 10 + 's';
+                balloon.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(balloon);
+            }
+        }
+
+        function openGift() {
+            const giftBox = document.getElementById('giftBox');
+            const giftLid = document.getElementById('giftLid');
+            const photoSurprise = document.getElementById('photoSurprise');
+            const nextBtn = document.getElementById('nextBtn');
+            const tapText = document.querySelector('.tap-text');
+            
+            giftBox.style.pointerEvents = 'none';
+            giftBox.classList.add('vibration');
+            tapText.textContent = "Opening...";
+            
+            const music = document.getElementById('giftMusic');
+            music.volume = 0.5;
+            music.play().catch(e => console.log('Audio play failed:', e));
+            
+            setTimeout(() => {
+                giftBox.classList.remove('vibration');
+                giftBox.classList.add('open-gift');
+                giftLid.classList.add('open-lid');
+                
+                setTimeout(() => {
+                    photoSurprise.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        nextBtn.style.opacity = '1';
+                    }, 1000);
+                    
+                }, 1000);
+                
+            }, 300);
+        }
+
+        window.onload = function() {
+            createBalloons();
+            setInterval(createBalloons, 15000);
+        }
+    </script>
+</body>
+</html>
